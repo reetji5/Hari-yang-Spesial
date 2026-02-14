@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    margin-top: 60px;
+    font-size: 8vw;
+    text-shadow: 0 0 15px rgba(255,255,255,0.9);
+}
+
+.gift {
+    font-size: 25vw;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: transform 0.4s;
+}
+
+.gift:active {
+    transform: scale(1.2);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: white;
+    color: #ff4d88;
+    padding: 20px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 300px;
+    animation: fadeIn 0.5s ease;
+}
+
+.modal-box button {
+    margin-top: 15px;
+    padding: 8px 20px;
+    border: none;
+    background: #ff4d88;
+    color: white;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#content {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 2s ease forwards;
+}
+
+#content h2 {
+    font-size: 7vw;
+}
+
+#content p {
+    font-size: 5vw;
+    padding: 0 20px;
+}
+
+#chocolate {
+    font-size: 18vw;
+    margin-top: 20px;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* Coklat jatuh */
+.fall-choco, .fall-star {
+    position: fixed;
+    top: -30px;
+    animation: fall linear forwards;
+}
+
+.fall-star {
+    text-shadow: 0 0 10px gold, 0 0 20px yellow;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+@media (min-width:768px){
+    h1{font-size:40px;}
+    .gift{font-size:120px;}
+    #content h2{font-size:35px;}
+    #content p{font-size:20px;}
+    #chocolate{font-size:90px;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine ❤️</h1>
+
+<div class="gift" onclick="showModal()">🎁</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <p>Apakah kamu ingin membukanya? 🎁</p>
+        <button onclick="openGift()">Ya</button>
+    </div>
+</div>
+
+<div id="content">
+    <h2>To Ashley 💖</h2>
+    <p>
+        Terima kasih sudah hadir dalam hidupku.  
+        Kamu adalah alasan senyumku setiap hari.  
+        Semoga hari ini semanis coklat ini 🍫✨
+    </p>
+    <div id="chocolate">🍫🍫🍫</div>
+</div>
+
+<script>
+function showModal(){
+    document.getElementById("modal").style.display = "flex";
+}
+
+function openGift(){
+    document.getElementById("modal").style.display = "none";
+    document.querySelector(".gift").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    startEffects();
+}
+
+function startEffects(){
+    setInterval(() => {
+        createFall("🍫", "fall-choco", 26);
+        createFall("⭐", "fall-star", 22);
+    }, 400);
+}
+
+function createFall(symbol, className, size){
+    let item = document.createElement("div");
+    item.classList.add(className);
+    item.innerHTML = symbol;
+    item.style.left = Math.random() * window.innerWidth + "px";
+    item.style.fontSize = size + "px";
+    item.style.animationDuration = (Math.random()*3 + 2) + "s";
+    document.body.appendChild(item);
+
+    setTimeout(()=>{ item.remove(); }, 5000);
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
